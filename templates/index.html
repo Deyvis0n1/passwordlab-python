@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PasswordLab Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="hero-panel">
+            <div class="hero-tags">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Security</span>
+            </div>
+
+            <div class="hero-content">
+                <p class="eyebrow">Projeto de portfólio</p>
+                <h1>PasswordLab Python</h1>
+                <p class="hero-description">
+                    Gere senhas seguras com uma aplicação web moderna, responsiva e integrada com backend em Python e Flask.
+                </p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <strong>Senha segura</strong>
+                    <span>Geração com caracteres variados e tamanho personalizável.</span>
+                </div>
+
+                <div class="security-card">
+                    <strong>Força visual</strong>
+                    <span>Análise de segurança exibida em cards e barra de força.</span>
+                </div>
+
+                <div class="security-card">
+                    <strong>Backend Flask</strong>
+                    <span>Python processando a geração com lógica separada.</span>
+                </div>
+
+                <div class="security-card">
+                    <strong>Histórico local</strong>
+                    <span>Últimas senhas geradas salvas no navegador.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="app-panel">
+            <div class="generator-card">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Gerador inteligente</p>
+                        <h2>Configure sua senha</h2>
+                    </div>
+
+                    <div class="status-pill">
+                        <span></span>
+                        Online
+                    </div>
+                </div>
+
+                <div class="password-display">
+                    <div class="password-meta">
+                        <span>Senha gerada</span>
+                        <button id="copyButton" class="copy-button">Copiar</button>
+                    </div>
+
+                    <div id="passwordOutput" class="password-output">Clique em gerar</div>
+                    <div id="message" class="message"></div>
+                </div>
+
+                <form id="passwordForm" class="controls">
+                    <div class="length-control">
+                        <div class="length-info">
+                            <label for="length">Tamanho da senha</label>
+                            <strong id="lengthValue">16</strong>
+                        </div>
+                        <input id="length" name="length" type="range" min="8" max="64" value="16">
+                    </div>
+
+                    <div class="option-grid">
+                        <label class="option-card">
+                            <input type="checkbox" id="uppercase" checked>
+                            <span></span>
+                            Letras maiúsculas
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" id="lowercase" checked>
+                            <span></span>
+                            Letras minúsculas
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" id="numbers" checked>
+                            <span></span>
+                            Números
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" id="symbols" checked>
+                            <span></span>
+                            Símbolos
+                        </label>
+
+                        <label class="option-card option-wide">
+                            <input type="checkbox" id="excludeAmbiguous">
+                            <span></span>
+                            Evitar caracteres parecidos
+                        </label>
+                    </div>
+
+                    <button type="submit" class="generate-button">Gerar senha segura</button>
+                </form>
+            </div>
+
+            <div class="insights-grid">
+                <aside class="strength-card">
+                    <div class="section-header compact">
+                        <div>
+                            <p class="eyebrow">Análise</p>
+                            <h2>Força da senha</h2>
+                        </div>
+                        <strong id="scoreValue">0%</strong>
+                    </div>
+
+                    <div class="strength-track">
+                        <div id="strengthBar" class="strength-bar"></div>
+                    </div>
+
+                    <div class="strength-label" id="strengthLabel">Aguardando senha</div>
+                    <div class="entropy" id="entropyValue">Entropia: 0 bits</div>
+                    <ul class="details-list" id="detailsList"></ul>
+                </aside>
+
+                <aside class="history-card">
+                    <div class="section-header compact">
+                        <div>
+                            <p class="eyebrow">Registro recente</p>
+                            <h2>Histórico</h2>
+                        </div>
+                        <button id="clearHistory" class="clear-history">Limpar</button>
+                    </div>
+
+                    <div id="historyList" class="history-list"></div>
+
+                    <div id="emptyHistory" class="empty-history">
+                        <div>◇</div>
+                        <p>Nenhuma senha ainda.</p>
+                        <span>As senhas geradas aparecerão aqui.</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
